@@ -1,7 +1,7 @@
 import express from 'express';
 import fs from 'fs';
+import type http from 'http';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 
 export type MapFolder = 'ROOT' | 'DOWNLOADED';
 
@@ -21,9 +21,26 @@ export interface GameMapRecord {
 }
 
 const ROOT_DIR = process.cwd();
-const MAPS_ROOT = path.resolve(ROOT_DIR, 'Mapas');
+const DATA_DIR = process.env.AVANTASIA_DATA_DIR
+  ? path.resolve(process.env.AVANTASIA_DATA_DIR)
+  : ROOT_DIR;
+const MAPS_ROOT = path.resolve(DATA_DIR, 'Mapas');
 const MAPS_DOWNLOADED = path.resolve(MAPS_ROOT, 'Mapas descargados');
-const PUBLIC_ASSETS_ROOT = path.resolve(ROOT_DIR, 'public', 'assets');
+const PUBLIC_ASSETS_ROOT = (() => {
+  const publicAssets = path.resolve(DATA_DIR, 'public', 'assets');
+  const directAssets = path.resolve(DATA_DIR, 'assets');
+  if (
+    process.env.AVANTASIA_DATA_DIR &&
+    fs.existsSync(directAssets) &&
+    !fs.existsSync(publicAssets)
+  ) {
+    return directAssets;
+  }
+  return publicAssets;
+})();
+const DIST_DIR = process.env.AVANTASIA_DIST_DIR
+  ? path.resolve(process.env.AVANTASIA_DIST_DIR)
+  : path.resolve(ROOT_DIR, 'dist');
 
 const ASSET_SUBDIRS = [
   'images/backgrounds',
@@ -197,7 +214,16 @@ function readAllMaps(): GameMapRecord[] {
   return [...rootMaps, ...downloadedMaps];
 }
 
-async function startServer() {
+export interface StartedServer {
+  app: express.Express;
+  server: http.Server;
+  port: number;
+}
+
+export async function startServer(options?: {
+  port?: number;
+  host?: string;
+}): Promise<StartedServer> {
   ensureMapDirectories();
   ensureAssetDirectories();
   const app = express();
@@ -206,11 +232,10 @@ async function startServer() {
   app.get('/api/assets-manifest', (_req, res) => {
     ensureAssetDirectories();
     const publicFiles = scanAssetFiles(PUBLIC_ASSETS_ROOT);
-    const distAssetsRoot = path.resolve(ROOT_DIR, 'dist', 'assets');
-    const distFiles =
-      publicFiles.length === 0 && fs.existsSync(distAssetsRoot)
-        ? scanAssetFiles(distAssetsRoot)
-        : [];
+    const distAssetsRoot = path.resolve(DIST_DIR, 'assets');
+    const distFiles = fs.existsSync(distAssetsRoot)
+      ? scanAssetFiles(distAssetsRoot)
+      : [];
     const files = Array.from(new Set([...publicFiles, ...distFiles])).sort();
     res.setHeader('Cache-Control', 'no-store');
     res.json({
@@ -302,27 +327,39 @@ async function startServer() {
 
   const isProduction = process.env.NODE_ENV === 'production';
   if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.resolve(ROOT_DIR, 'dist');
     app.use('/assets', express.static(PUBLIC_ASSETS_ROOT));
-    app.use(express.static(distPath));
+    app.use(express.static(DIST_DIR));
     app.get('*', (_req, res) => {
-      res.sendFile(path.resolve(distPath, 'index.html'));
+      res.sendFile(path.resolve(DIST_DIR, 'index.html'));
     });
   }
 
-  const port = Number(process.env.PORT || 3000);
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`Avantasia server running on http://0.0.0.0:${port}`);
+  const listenPort = options?.port ?? Number(process.env.PORT || 3000);
+  const listenHost = options?.host ?? '0.0.0.0';
+
+  const server = await new Promise<http.Server>((resolve, reject) => {
+    const srv = app.listen(listenPort, listenHost, () => resolve(srv));
+    srv.once('error', reject);
   });
+
+  const address = server.address();
+  const actualPort =
+    typeof address === 'object' && address !== null ? address.port : listenPort;
+  console.log(`Avantasia server running on http://${listenHost}:${actualPort}`);
+
+  return { app, server, port: actualPort };
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start Avantasia server:', err);
-  process.exit(1);
-});
+if (process.env.AVANTASIA_NO_AUTOSTART !== '1') {
+  startServer().catch((err) => {
+    console.error('Failed to start Avantasia server:', err);
+    process.exit(1);
+  });
+}
