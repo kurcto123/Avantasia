@@ -1,0 +1,35 @@
+import type { UnitDefinition } from '../../../types/gameDefs';
+
+export const obreroHumano: UnitDefinition = {
+  id: 'obrero_humano',
+  raceKey: 'HUMAN',
+  name: 'Obrero',
+  role: 'worker',
+  raceTag: 'Humano',
+  unitTypeTag: 'Humanoide',
+  hp: 230,
+  damageMin: 8,
+  damageMax: 10,
+  attackType: 'Normal',
+  rangeType: 'Melé',
+  attackSpeedLabel: 'Media',
+  armor: 0,
+  armorType: 'Media',
+  moveSpeedLabel: 'Media',
+  attackRange: 34,
+  attackCooldownSec: 1.35,
+  moveSpeed: 98,
+  costGold: 75,
+  costLumber: 0,
+  supplyCost: 1,
+  trainTimeSec: 4,
+  hotkey: 'Q',
+  inventorySlots: 0,
+  description:
+    'Trabajador básico del Alba de Plata. Extrae oro, tala árboles y construye las fortalezas humanas.',
+  voiceLine: '¿Más trabajo? Listo para servir.',
+  assets: {
+    portraitKey: 'images/portraits/human/obrero_humano',
+    textureKey: 'images/textures/units/obrero_humano',
+  },
+};

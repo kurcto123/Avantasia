@@ -1,0 +1,40 @@
+import type { UnitDefinition } from '../../../types/gameDefs';
+
+export const soldadoRaso: UnitDefinition = {
+  id: 'soldado_raso',
+  raceKey: 'HUMAN',
+  name: 'Soldado raso',
+  role: 'melee',
+  raceTag: 'Humano',
+  unitTypeTag: 'Humanoide',
+  hp: 420,
+  damageMin: 16,
+  damageMax: 20,
+  attackType: 'Normal',
+  rangeType: 'Melé',
+  attackSpeedLabel: 'Rápida',
+  armor: 3,
+  armorType: 'Pesada',
+  moveSpeedLabel: 'Media',
+  attackRange: 38,
+  attackCooldownSec: 1.15,
+  moveSpeed: 106,
+  costGold: 135,
+  costLumber: 20,
+  supplyCost: 2,
+  trainTimeSec: 5,
+  hotkey: 'Q',
+  inventorySlots: 0,
+  description:
+    'Defensor de primera línea (Raza: Humano · Tipo: Humanoide). Inflige +30% de daño adicional contra unidades de tipo No-muerto.',
+  voiceLine: '¡Por el Alba de Plata!',
+  assets: {
+    portraitKey: 'images/portraits/human/soldado_raso',
+    textureKey: 'images/textures/units/soldado_raso',
+  },
+  bonusRule: {
+    targetLabel: '+30% daño vs No-muerto',
+    matchType: 'No-muerto',
+    multiplier: 1.3,
+  },
+};

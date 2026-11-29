@@ -1,0 +1,40 @@
+import type { UnitDefinition } from '../../../types/gameDefs';
+
+export const guerreroEsqueletico: UnitDefinition = {
+  id: 'guerrero_esqueletico',
+  raceKey: 'UNDEAD',
+  name: 'Guerrero Esquelético',
+  role: 'melee',
+  raceTag: 'Muerto viviente',
+  unitTypeTag: 'No-muerto',
+  hp: 410,
+  damageMin: 16,
+  damageMax: 21,
+  attackType: 'Normal',
+  rangeType: 'Melé',
+  attackSpeedLabel: 'Rápida',
+  armor: 2,
+  armorType: 'Pesada',
+  moveSpeedLabel: 'Media',
+  attackRange: 38,
+  attackCooldownSec: 1.15,
+  moveSpeed: 108,
+  costGold: 130,
+  costLumber: 25,
+  supplyCost: 2,
+  trainTimeSec: 5,
+  hotkey: 'Q',
+  inventorySlots: 0,
+  description:
+    'Infantería cuerpo a cuerpo armada con acero rúnico. Inflige +30% de daño adicional contra unidades de raza Humano.',
+  voiceLine: 'Por la voluntad del Rey Caído.',
+  assets: {
+    portraitKey: 'images/portraits/undead/guerrero_esqueletico',
+    textureKey: 'images/textures/units/guerrero_esqueletico',
+  },
+  bonusRule: {
+    targetLabel: '+30% daño vs Humano',
+    matchRace: 'Humano',
+    multiplier: 1.3,
+  },
+};

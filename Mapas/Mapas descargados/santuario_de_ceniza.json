@@ -1,0 +1,12 @@
+{
+  "id": "map-santuario-ceniza",
+  "name": "Santuario de Ceniza",
+  "folder": "DOWNLOADED",
+  "maxPlayers": 2,
+  "proposedPlayers": "1v1",
+  "mapSize": "Pequeño",
+  "tileset": "Forja Abisal",
+  "description": "Un santuario personalizado erigido sobre grietas volcánicas. Ideal para duelos rápidos con rutas de flanqueo estrechas y alta densidad de recursos.",
+  "seed": 44,
+  "builtIn": false
+}

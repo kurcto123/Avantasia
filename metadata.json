@@ -1,0 +1,6 @@
+{
+  "name": "Avantasia",
+  "description": "Menú principal interactivo estilo RTS Warcraft 3 con temática necrótica para el juego Avantasia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

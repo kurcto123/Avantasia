@@ -1,0 +1,12 @@
+{
+  "id": "map-isla-eclipse",
+  "name": "Isla del Eclipse",
+  "folder": "ROOT",
+  "maxPlayers": 6,
+  "proposedPlayers": "3v3",
+  "mapSize": "Grande",
+  "tileset": "Bastión Abisal",
+  "description": "Seis ciudadelas convergen en torno a un cráter obelisco donde la magia necrótica amplifica los asedios prolongados entre grandes alianzas.",
+  "seed": 33,
+  "builtIn": true
+}

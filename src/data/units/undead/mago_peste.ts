@@ -1,0 +1,41 @@
+import type { UnitDefinition } from '../../../types/gameDefs';
+
+export const magoPeste: UnitDefinition = {
+  id: 'mago_peste',
+  raceKey: 'UNDEAD',
+  name: 'Mago de Peste',
+  role: 'ranged',
+  raceTag: 'Muerto viviente',
+  unitTypeTag: 'No-muerto',
+  hp: 300,
+  manaMax: 220,
+  damageMin: 20,
+  damageMax: 26,
+  attackType: 'Mágico',
+  rangeType: 'A distancia',
+  attackSpeedLabel: 'Media',
+  armor: 1,
+  armorType: 'Ligera',
+  moveSpeedLabel: 'Media',
+  attackRange: 185,
+  attackCooldownSec: 1.45,
+  moveSpeed: 96,
+  costGold: 165,
+  costLumber: 45,
+  supplyCost: 2,
+  trainTimeSec: 6,
+  hotkey: 'W',
+  inventorySlots: 0,
+  description:
+    'Lanzador a distancia que arroja descargas necróticas. Inflige +25% de daño adicional contra enemigos de tipo Humanoide.',
+  voiceLine: 'La plaga reclama su tributo.',
+  assets: {
+    portraitKey: 'images/portraits/undead/mago_peste',
+    textureKey: 'images/textures/units/mago_peste',
+  },
+  bonusRule: {
+    targetLabel: '+25% daño vs Humanoide',
+    matchType: 'Humanoide',
+    multiplier: 1.25,
+  },
+};

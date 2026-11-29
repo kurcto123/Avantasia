@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #050807;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Living scene atmospheric animations */
+@keyframes necroticBreath {
+  0%, 100% {
+    transform: scale(1.06) translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-8%, 0, 0) scaleY(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(6%, -1.5%, 0) scaleY(1.08);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0) scaleY(1);
+    opacity: 0.28;
+  }
+}
+
+@keyframes fogDriftReverse {
+  0% {
+    transform: translate3d(8%, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-7%, 1%, 0);
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(8%, 0, 0);
+    opacity: 0.22;
+  }
+}
+
+@keyframes crystalPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes stormFlash {
+  0%, 91%, 94%, 97%, 100% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 0.28;
+  }
+  95% {
+    opacity: 0.14;
+  }
+  98% {
+    opacity: 0.35;
+  }
+}
+
+.animate-necrotic-breath {
+  animation: necroticBreath 22s ease-in-out infinite;
+}
+
+.animate-fog-slow {
+  animation: fogDriftSlow 26s ease-in-out infinite;
+}
+
+.animate-fog-reverse {
+  animation: fogDriftReverse 32s ease-in-out infinite;
+}
+
+.animate-crystal-pulse {
+  animation: crystalPulse 4.6s ease-in-out infinite;
+}
+
+.animate-storm-flash {
+  animation: stormFlash 14s linear infinite;
+}
+
+/* Custom necrotic range slider */
+input[type='range'].necrotic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0d1612 0%, #16261e 100%);
+  border: 1px solid rgba(74, 222, 128, 0.24);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].necrotic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+  border: 1px solid #d1fae5;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].necrotic-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].necrotic-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #34d399 0%, #059669 100%);
+  border: 1px solid #d1fae5;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+  cursor: pointer;
+}
+
+/* Custom subtle dark scrollbar */
+.necrotic-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.necrotic-scroll::-webkit-scrollbar-track {
+  background: rgba(8, 12, 10, 0.7);
+}
+
+.necrotic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.3);
+  border-radius: 2px;
+}
+
+.necrotic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.55);
+}
+
+/* Custom necrotic claw & magic rune cursor */
+html.necrotic-cursor-enabled,
+html.necrotic-cursor-enabled * {
+  cursor: none !important;
+}
+
+@keyframes runeSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cursorRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes edgeSpark {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate3d(
+        calc(-50% + var(--spark-dx, 0px) * 0.25),
+        calc(-50% + var(--spark-dy, -12px) * 0.25),
+        0
+      )
+      scale(1.1);
+  }
+  100% {
+    transform: translate3d(
+        calc(-50% + var(--spark-dx, 0px)),
+        calc(-50% + var(--spark-dy, -22px)),
+        0
+      )
+      scale(0.15);
+    opacity: 0;
+  }
+}
+
+.animate-rune-spin-slow {
+  animation: runeSpinSlow 9s linear infinite;
+}
+
+.animate-rune-spin-fast {
+  animation: runeSpinSlow 2.4s linear infinite;
+}
+
+.animate-cursor-ripple {
+  animation: cursorRipple 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-edge-spark {
+  animation-name: edgeSpark;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-iteration-count: infinite;
+}
+
+@keyframes targetReticleBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+}
+
+.animate-target-blink {
+  animation: targetReticleBlink 0.48s ease-in-out infinite;
+}
+
+@keyframes repairAutocastSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-autocast-spin {
+  animation: repairAutocastSpin 2.2s linear infinite;
+}
+
+@keyframes necroticLiquidWave {
+  0% {
+    transform: translateX(-35%);
+  }
+  100% {
+    transform: translateX(35%);
+  }
+}
+
+.animate-necrotic-liquid {
+  animation: necroticLiquidWave 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes resolutionFadeToBlack {
+  0% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-resolution-fade {
+  animation: resolutionFadeToBlack 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-necrotic-breath,
+  .animate-fog-slow,
+  .animate-fog-reverse,
+  .animate-crystal-pulse,
+  .animate-storm-flash,
+  .animate-rune-spin-slow,
+  .animate-rune-spin-fast,
+  .animate-edge-spark,
+  .animate-target-blink,
+  .animate-autocast-spin,
+  .animate-necrotic-liquid {
+    animation: none !important;
+  }
+}

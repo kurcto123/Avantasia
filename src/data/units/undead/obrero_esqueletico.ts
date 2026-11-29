@@ -1,0 +1,35 @@
+import type { UnitDefinition } from '../../../types/gameDefs';
+
+export const obreroEsqueletico: UnitDefinition = {
+  id: 'obrero_esqueletico',
+  raceKey: 'UNDEAD',
+  name: 'Obrero Esquelético',
+  role: 'worker',
+  raceTag: 'Muerto viviente',
+  unitTypeTag: 'No-muerto',
+  hp: 220,
+  damageMin: 8,
+  damageMax: 10,
+  attackType: 'Normal',
+  rangeType: 'Melé',
+  attackSpeedLabel: 'Media',
+  armor: 0,
+  armorType: 'Sin armadura',
+  moveSpeedLabel: 'Media',
+  attackRange: 34,
+  attackCooldownSec: 1.35,
+  moveSpeed: 98,
+  costGold: 75,
+  costLumber: 0,
+  supplyCost: 1,
+  trainTimeSec: 4,
+  hotkey: 'Q',
+  inventorySlots: 0,
+  description:
+    'Siervo básico del Ejército del Rey Caído. Recolecta oro en las minas, tala árboles y erige estructuras necróticas.',
+  voiceLine: 'Mis huesos sirven al Trono.',
+  assets: {
+    portraitKey: 'images/portraits/undead/obrero_esqueletico',
+    textureKey: 'images/textures/units/obrero_esqueletico',
+  },
+};

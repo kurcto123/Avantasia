@@ -1,0 +1,12 @@
+{
+  "id": "map-colinas-plaga",
+  "name": "Colinas de la Plaga",
+  "folder": "ROOT",
+  "maxPlayers": 4,
+  "proposedPlayers": "2v2",
+  "mapSize": "Mediano",
+  "tileset": "Bosque Marchito",
+  "description": "Dos pasos elevados dominan un valle cubierto de esporas esmeralda. Controlar las minas de esencia del centro decide el ritmo de la contienda.",
+  "seed": 22,
+  "builtIn": true
+}

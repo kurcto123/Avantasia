@@ -1,0 +1,13 @@
+{
+  "id": "map-bahia-valdris",
+  "name": "Bahía de Valdris",
+  "folder": "ROOT",
+  "maxPlayers": 2,
+  "proposedPlayers": "1v1",
+  "mapSize": "Mediano",
+  "tileset": "Necrópolis Sombría",
+  "description": "Mapa de prueba con 4 minas de oro ubicadas en las cuatro esquinas del valle. Reúne oro y madera con tus obreros, erige tu base, invoca a tu héroe y domina Bahía de Valdris.",
+  "seed": 11,
+  "builtIn": true,
+  "cornerMines": 4
+}

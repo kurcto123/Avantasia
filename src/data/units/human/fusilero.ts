@@ -1,0 +1,40 @@
+import type { UnitDefinition } from '../../../types/gameDefs';
+
+export const fusilero: UnitDefinition = {
+  id: 'fusilero',
+  raceKey: 'HUMAN',
+  name: 'Fusilero',
+  role: 'ranged',
+  raceTag: 'Humano',
+  unitTypeTag: 'Humanoide',
+  hp: 315,
+  damageMin: 21,
+  damageMax: 26,
+  attackType: 'Perforador',
+  rangeType: 'A distancia',
+  attackSpeedLabel: 'Media',
+  armor: 1,
+  armorType: 'Media',
+  moveSpeedLabel: 'Media',
+  attackRange: 190,
+  attackCooldownSec: 1.45,
+  moveSpeed: 96,
+  costGold: 170,
+  costLumber: 40,
+  supplyCost: 2,
+  trainTimeSec: 6,
+  hotkey: 'W',
+  inventorySlots: 0,
+  description:
+    'Tirador de largo alcance (Raza: Humano · Tipo: Humanoide). Inflige +25% de daño adicional contra raza Muerto viviente.',
+  voiceLine: 'Apunten... ¡fuego!',
+  assets: {
+    portraitKey: 'images/portraits/human/fusilero',
+    textureKey: 'images/textures/units/fusilero',
+  },
+  bonusRule: {
+    targetLabel: '+25% daño vs Muerto viviente',
+    matchRace: 'Muerto viviente',
+    multiplier: 1.25,
+  },
+};
